@@ -5,6 +5,9 @@ ThisBuild / version          := "1.0.0-dev"
 ThisBuild / organization     := "com.cloud-apim"
 ThisBuild / organizationName := "Cloud-APIM"
 
+// backup repository of the otoroshi releases, for the ones Maven Central did not get because of its publishing limits
+ThisBuild / resolvers += "otoroshi" at "https://repository.cloud-apim.com"
+
 // The assembly jar is loaded next to the otoroshi runtime, so any netty it embeds shadows the one
 // otoroshi ships. Keep nettyVersion in sync with `nettyVersion` in otoroshi/otoroshi/build.sbt:
 // 4.1 and 4.2 publish the same class names with incompatible signatures (netty-codec was split
